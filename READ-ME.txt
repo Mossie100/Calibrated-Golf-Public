@@ -1,0 +1,42 @@
+Calibrated Golf — v8.9.264 / Iphone build 61
+
+ONE MAP, TWO SERVICES
+Settings → Administrator Settings → Radar Map → Radar service.
+Choose Xweather or Rainbow Weather. The service choice is saved immediately.
+Import Rainbow radar keys.json with Rainbow Weather selected, then press Save Rainbow Key. Both primary and secondary keys are retained; choose the active one under Rainbow key to use. Save each account's keys once. Switching later does not require re-entering keys.
+Xweather keys already on your device are retained. Rainbow needs its own API key from https://developer.rainbow.ai/.
+Choose Show to display the card. Show stays on until you choose Hide.
+Only the selected radar service supplies this map and its course rain prediction.
+The separate lightning card has its own existing service settings.
+
+WEB UPDATE
+Publish Index.html, version.json AND _redirects together to your existing Netlify site.
+_redirects is required for the Rainbow connection. Keep this rule before any existing catch-all rule if combining redirect files.
+No keys are included in these files. The Rainbow web connection uses your saved device key.
+Opening the HTML directly from a file supports Xweather as before; Rainbow needs the hosted site or installed iPhone app.
+The web auto-updater downloads Index.html only, so _redirects must be uploaded to the site once.
+
+IPHONE SOURCE
+The Iphone build 61 folder is Git-ready Codemagic source, not a compiled IPA.
+Push its contents (including .gitignore and .gitattributes) using your existing Git workflow, then build and sign as before.
+Native Swift, icons, app identity and dependency lock are preserved.
+Workflow: Calibrated Golf - iPhone build 61
+Native version: 0.1.60 (61)
+Expected output: Calibrated-Golf-iPhone-b61-UNSIGNED.ipa
+
+LAYERS AND USAGE
+Both services use the same map location, zoom and controls.
+History spans the latest hour in 10-minute steps. Rainbow anchors to its published layer snapshot.
+Rainbow rain forecast spans 0–4 hours in 40-minute steps. Xweather retains its 0–6 hour hourly forecast.
+Rainbow cloud tiles have a lower native zoom limit; zooming closer enlarges those source tiles.
+Latest checks for updated Rainbow frame times. Replaying cached frames avoids repeat requests.
+Usage shown is an estimate for this device, not an account balance. Refer to the provider's account for the authoritative allowance.
+Quota errors pause playback and direct you back to the service selector. Switching is manual.
+Both providers' keys stay in the existing device credential record and are excluded from normal backups.
+
+VALIDATION
+Both supplied Rainbow keys passed live rain tiles, cloud imagery and Johannesburg point forecast checks.
+The actual JSON import, saved key selection, image rendering, distinct cloud history and reopening passed in a browser using live Rainbow responses through a local proxy.
+The deployed Netlify connection and installed physical iPhone remain unverified. Xweather account access was not live-tested in this update.
+This change does not certify South African radar coverage or fix repeated imagery returned by Xweather.
+Your supplied Desktop masters have not been overwritten.
