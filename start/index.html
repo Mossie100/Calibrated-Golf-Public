@@ -43,4 +43,35 @@ document.getElementById('screen').addEventListener('click',()=>{if(state==='read
 document.getElementById('screen').addEventListener('keydown',event=>{if(event.target===button)return;if(state==='ready'&&(event.key==='Enter'||event.key===' ')){event.preventDefault();open();}});
 setup();
 })();
-</script></body></html>
+</script><script id="cg-startup-installation-counter">(function(){
+'use strict';
+if(!location.pathname.startsWith('/start/'))return;
+if(!(navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches))return;
+const ID='cg.startup.installation.v1',DONE='cg.startup.registration.v1';
+let busy=false;
+function installation(){
+ try{
+  let id=localStorage.getItem(ID);
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id||'')){
+   const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+   const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+   id=hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+   localStorage.setItem(ID,id);if(localStorage.getItem(ID)!==id)return null;
+  }
+  return id;
+ }catch(_){return null;}
+}
+async function register(){
+ if(busy||navigator.onLine===false)return;
+ const id=installation();if(!id)return;
+ try{if(localStorage.getItem(DONE)===id)return;}catch(_){return;}
+ busy=true;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
+ try{
+  const response=await fetch('https://khhilpyohsgixldmgwva.supabase.co/rest/v1/rpc/cg_register_startup_installation',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_KNVP2-EmiqAGYBQVCIo0lQ_aQ_i6a6W'},body:JSON.stringify({p_installation:id}),signal:controller.signal,cache:'no-store'});
+  if(response.ok&&(await response.json())===true)localStorage.setItem(DONE,id);
+ }catch(_){}finally{clearTimeout(timer);busy=false;}
+}
+register();window.addEventListener('online',register);
+})();
+</script>
+</body></html>
